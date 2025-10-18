@@ -233,7 +233,94 @@ Qué significan: El error viene del lado del servidor, no del cliente.
 500 Internal Server Error → Error general del servidor.
 “El problema es mío, no tuyo.”
 
-**
+**5**
+Las palabras clave async y await son una forma moderna y más clara de manejar código asíncrono en JavaScript — es decir, tareas que toman tiempo, como pedir datos a una API o leer un archivo.
+**async**
+Se coloca antes de una función para decirle a JavaScript que esa función va a trabajar de forma asíncrona.
+ Automáticamente, esa función devuelve una Promise.
+ **await**
+ Solo se puede usar dentro de una función async.
+Sirve para esperar que una Promise se resuelva antes de seguir con la siguiente línea.
+async → declara una función que trabaja con promesas.
+await → “espera” que la promesa se cumpla antes de continuar.
+
+****
+Antes de que existieran async y await, el manejo de código asíncrono en JavaScript se hacía encadenando promesas así:
+¿Qué problema tiene esto?
+Cuando hay muchas operaciones encadenadas, el código se vuelve difícil de leer.
+Si necesitas manejar errores en puntos específicos, se complica.
+Cuesta seguir el flujo lógico (qué pasa primero, después y al final).
+
+**5.2**
+**Azúcar sintáctico**
+Es una forma de decir que no crea nada nuevo, solo hace más fácil y agradable de escribir algo que ya existía.
+En este caso, async/await no reemplaza a las Promises,
+simplemente ofrece una sintaxis más limpia y legible para usarlas.
+
+Las promesas siguen siendo la base.
+
+async/await es solo otra manera de escribir el mismo flujo, sin cambiar cómo funciona por dentro.
+Decir que async/await es “azúcar sintáctico” sobre las promesas significa que no cambia su funcionamiento,
+solo mejora la forma de escribir y entender el código que ya usaba promesas.
+
+***5.3**
+Vamos a tomar el ejemplo del Callback Hell / Promises de antes (donde simulábamos pasos con setTimeout) y lo reescribiremos usando async/await y un bloque try...catch.
+
+Primero convertimos cada paso en una Promise,
+y luego usamos await para ejecutar cada una de forma secuencial:
+
+
+// Cada paso devuelve una Promise
+function paso1(data) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      console.log("Paso 1 con:", data);
+      resolve(data + "→1");
+    }, 1000);
+  });
+}
+
+function paso2(data) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      console.log("Paso 2 con:", data);
+      resolve(data + "→2");
+    }, 1000);
+  });
+}
+
+function paso3(data) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      console.log("Paso 3 con:", data);
+      // simulamos un error si el dato contiene "error"
+      if (data.includes("error")) {
+        reject("❌ Error en el paso 3");
+      } else {
+        resolve(data + "→3");
+      }
+    }, 1000);
+  });
+}
+
+// Función principal con async/await
+async function ejecutarPasos() {
+  try {
+    let resultado1 = await paso1("inicio");
+    let resultado2 = await paso2(resultado1);
+    let resultado3 = await paso3(resultado2);
+    console.log("✅ Proceso completado:", resultado3);
+  } catch (error) {
+    console.error("⚠️ Se produjo un error:", error);
+  }
+}
+
+ejecutarPasos();
+
+
+Usamos await para esperar que cada paso termine antes de seguir.
+Todo está dentro de un try...catch para manejar errores fácilmente.
+El código se lee de arriba a abajo, más limpio y entendible.
 
 
 

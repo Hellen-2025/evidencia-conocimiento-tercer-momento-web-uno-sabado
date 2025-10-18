@@ -75,7 +75,7 @@ entrada();
 
 ### Pregunta 5: Async/Await (Azúcar sintáctico)
 
-* **5.1.** ¿Qué son las palabras clave **`async`** y **`await`**? ¿Qué problema vienen a solucionar o mejorar en comparación con el uso de `.then()` y `.catch()`?
+* **5.1.** Qué son las palabras clave **`async`** y **`await`**?¿ ¿Qué problema vienen a solucionar o mejorar en comparación con el uso de `.then()` y `.catch()`?
 * **5.2.** A menudo se dice que `async/await` es "azúcar sintáctico" sobre las Promesas. ¿Qué significa esta afirmación? Explícalo con tus palabras.
 * **5.3.** Tomando como base el código que creaste para la pregunta 4.3, reescríbelo utilizando la sintaxis `async/await` y un bloque `try...catch` para manejar tanto el caso de éxito como el de error.
 
