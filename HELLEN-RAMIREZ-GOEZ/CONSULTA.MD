@@ -33,3 +33,210 @@ El error Maximum call stack size exceeded significa que la pila de llamadas (Cal
 
 En otras palabras, el programa entró en un bucle infinito de llamadas.
 Esto sucede sobre todo cuando una función se llama a sí misma (recursión) sin una condición para detenerse.
+
+function uno() {
+  dos();
+}
+
+function dos() {
+  uno();
+}
+
+uno();
+* **2.1.** Un callback es simplemente una función que se pasa como argumento a otra función para que se ejecute después de que algo ocurra.
+Es como decirle a JavaScript:
+
+“Cuando termines esta tarea, llama a esta otra función.”
+
+* **2.2.**
+¿Qué es Callback Hell / Pyramid of Doom?
+
+Este concepto se refiere a una situación en la que en el código asíncrono de JavaScript se utilizan muchas funciones callback anidadas, una dentro de otra, de modo que el código se desplaza continuamente hacia la derecha, formando una especie de pirámide. 
+GeeksforGeeks
++2
+docs.rajandangi.com.np
++2
+
+Las características comunes incluyen:
+
+Cada operación asíncrona depende del resultado de la anterior, y por tanto se llama desde el callback de la anterior. 
+GeeksforGeeks
++1
+
+Gran indentación (espacios/tabulaciones) porque cada nivel añade otra capa de función anónima.
+
+Manejo de errores complejo: hay que comprobar errores en cada nivel. 
+GeeksforGeeks
+
+Difícil de leer, de razonar su flujo, de mantener o ampliar.
+
+Una característica gráfica lo llama “Pyramid of Doom” porque visualmente el código va hacia la derecha y hacia abajo en forma de pirámide.
+
+
+function paso1(data, callback) {
+  setTimeout(() => {
+    console.log("Paso 1 con:", data);
+    callback(data + "→1");
+  }, 1000);
+}
+
+function paso2(data, callback) {
+  setTimeout(() => {
+    console.log("Paso 2 con:", data);
+    callback(data + "→2");
+  }, 1000);
+}
+
+function paso3(data, callback) {
+  setTimeout(() => {
+    console.log("Paso 3 con:", data);
+    callback(data + "→3");
+  }, 1000);
+}
+
+// Aquí se hace la anidación:
+paso1("inicio", (resultado1) => {
+  paso2(resultado1, (resultado2) => {
+    paso3(resultado2, (resultado3) => {
+      console.log("Final:", resultado3);
+    });
+  });
+});
+
+En este ejemplo:
+
+paso1 llama a su callback, que a su vez invoca paso2.
+
+paso2 llama a su callback que invoca paso3.
+
+Finalmente, en paso3 se imprime el resultado.
+Puedes ver que cada nivel está “anidado” dentro del callback del nivel anterior → se empieza a formar la pirámide.
+
+Este estilo de código se menciona directamente en artículos de callback hell como ilustración.
+
+Hay varias razones:
+
+Legibilidad: Con muchas anidaciones, el código se hace difícil de leer. No se ve claramente el flujo “qué sucede después de qué”.
+
+Mantenimiento: Añadir una nueva operación intermedia o modificar el orden se vuelve engorroso. Si quieres insertar “paso 2.5”, tienes que romper la estructura, agregar un nivel más.
+
+Manejo de errores: Cuando cada callback podría fallar, tienes que escribir comprobaciones de error en cada nivel. Eso lleva a código repetitivo y propenso a errores. 
+GeeksforGeeks
+
+Control del flujo: Cuando tantas funciones dependen unas de otras, se pierde claridad sobre cuándo termina todo, qué sucede si uno de los pasos falla o si se desea abortar el proceso.
+
+Escalabilidad: Para tareas más complejas (muchos pasos, condicionales, bucles) la estructura “anidada” se vuelve ingobernable. Tal como lo señalan los expertos: “callbacks no escalan bien para más de dos o tres operaciones asincrónicas”.
+
+
+### Pregunta 3: El Mundo de las APIs 
+
+Una API (Application Programming Interface) es como un menú de botones o servicios que una aplicación ofrece para que otras puedan hablar con ella o usar sus funciones, sin tener que entender su interior.
+
+Cuando entras a una app del clima, esa app no tiene todos los datos del tiempo dentro.
+
+En cambio, pide los datos a un servicio externo a través de una API del clima (por ejemplo, de Google o OpenWeather).
+
+Esa API le devuelve la información (temperatura, humedad, etc.) para que la app te la muestre.
+
+**3.2**
+Una API REST (Representational State Transfer) es una forma de organizar y comunicar información entre un cliente y un servidor usando reglas muy claras.
+Podríamos decir que es una API que habla el idioma de la web.
+
+Principios o características principales:
+
+Usa HTTP →
+Se basa en los mismos métodos que usa tu navegador:
+
+GET → pedir información
+
+POST → crear algo nuevo
+
+PUT → actualizar algo existente
+
+DELETE → eliminar algo
+
+**2**
+Recursos con URLs claras →
+Cada “cosa” tiene su propia dirección web (URL).
+Ejemplo:
+
+/usuarios → todos los usuarios
+
+/usuarios/3 → el usuario con id 3
+
+Sin estado (Stateless) →
+El servidor no recuerda nada entre una petición y otra.
+Cada solicitud debe incluir toda la información necesaria (por ejemplo, el token de autenticación).
+
+Separación entre cliente y servidor →
+El cliente (por ejemplo, una app web) solo pide y muestra los datos;
+el servidor solo los gestiona y los envía.
+
+En resumen:
+
+Una API REST es como un conjunto de reglas de cortesía para hablar con un servidor: todo está bien organizado, sin memoria entre pasos, y usando los métodos estándar de la web.
+
+**3.3**
+/api/character/30
+ Por tanto, al hacer una petición GET a esa dirección, la API te devolverá los datos del personaje #2, por ejemplo (resumen simplificado):
+
+**3.4**
+Son herramientas para probar y explorar APIs sin necesidad de escribir código todavía.
+Te permiten enviar solicitudes (requests) a un servidor y ver las respuestas (responses) directamente, como si fueras el programa que usa la API.
+Su función principal:
+
+ Probar cómo responde una API antes o mientras estás desarrollando tu aplicación.
+Con ellas puedes:
+Hacer peticiones GET, POST, PUT, DELETE, etc.
+Ver fácilmente el código de estado (por ejemplo, 200 OK o 404 Not Found).
+Leer el contenido devuelto por la API (normalmente en JSON).
+Probar distintos parámetros, cabeceras (headers) o tokens de autenticación.
+Guardar tus pruebas en colecciones para reutilizarlas después.
+
+**3.5**
+**Códigos 100–199 → Informativos**
+Propósito: Indican que la solicitud fue recibida y el servidor sigue procesándola.
+Qué significan: Son respuestas temporales, no finales.
+
+Ejemplo:
+
+100 Continue → El cliente puede seguir enviando el resto de la solicitud (por ejemplo, el cuerpo de un archivo grande).
+
+**Códigos 200–299 → Éxito**
+Propósito: Indican que la solicitud fue exitosa.
+Qué significan: El servidor entendió, procesó y devolvió lo esperado.
+💬 “Todo correcto, aquí tienes lo que pediste.”
+
+Ejemplos:
+
+200 OK → Todo salió bien (respuesta más común).
+
+**Códigos 300–399 → Redirecciones**
+Propósito: Indican que el cliente debe ir a otra URL o tomar una acción adicional.
+Qué significan: El recurso no está en esta dirección, sino en otra.
+💬 “Lo que buscas está allá.”
+
+Ejemplo:
+
+301 Moved Permanently → El recurso se movió de forma permanente a una nueva dirección.
+
+**Códigos 400–499 → Errores del cliente**
+Propósito: Indican que la solicitud está mal hecha o el cliente no tiene permiso.
+Qué significan: El error viene del lado del usuario (el navegador o tu app).
+Ejemplos:
+400 Bad Request → La solicitud tiene un formato incorrecto.
+El error está en lo que me pediste.”
+
+**Códigos 500–599 → Errores del servidor**
+Propósito: Indican que el servidor falló al procesar una solicitud válida.
+Qué significan: El error viene del lado del servidor, no del cliente.
+500 Internal Server Error → Error general del servidor.
+“El problema es mío, no tuyo.”
+
+**
+
+
+
+
+
+
