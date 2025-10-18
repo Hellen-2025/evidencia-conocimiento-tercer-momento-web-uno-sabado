@@ -26,3 +26,10 @@ function entrada() {
 }
 
 entrada();
+
+* **1.2.** ¿Qué significa el famoso error `Maximum call stack size exceeded` y cómo podrías provocarlo intencionalmente con un pequeño y simple fragmento de código? (Incluye el código de ejemplo).
+
+El error Maximum call stack size exceeded significa que la pila de llamadas (Call Stack) se llenó — es decir, el programa llamó funciones sin parar, sin dejar que terminen, hasta que JavaScript ya no pudo manejar más.
+
+En otras palabras, el programa entró en un bucle infinito de llamadas.
+Esto sucede sobre todo cuando una función se llama a sí misma (recursión) sin una condición para detenerse.
